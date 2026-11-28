@@ -36,3 +36,30 @@ if count == 0:
         data
     )
     con.commit()
+
+# 1. Все записи
+print("Все записи:")
+for row in con.execute("SELECT * FROM device_checks ORDER BY id"):
+    print(row)
+
+# 2. Выбор по категории
+chosen_category = "Плановая"
+print("\nВыбранная категория:")
+for row in con.execute(
+    "SELECT * FROM device_checks WHERE category = ?", (chosen_category,)
+):
+    print(row)
+
+# 3. Числовой фильтр (value > 30)
+limit = 30
+print("\nФильтр (value > 30):")
+for row in con.execute(
+    "SELECT * FROM device_checks WHERE value > ?", (limit,)
+):
+    print(row)
+
+# 4. Сортировка по value по возрастанию
+print("\nСортировка по value ASC:")
+for row in con.execute("SELECT * FROM device_checks ORDER BY value ASC, id ASC"):
+    print(row)
+
