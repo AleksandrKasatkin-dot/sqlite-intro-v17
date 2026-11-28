@@ -63,3 +63,25 @@ print("\nСортировка по value ASC:")
 for row in con.execute("SELECT * FROM device_checks ORDER BY value ASC, id ASC"):
     print(row)
 
+# 5. Изменение записи
+record_id = 1
+new_value = 50
+con.execute(
+    "UPDATE device_checks SET value = ? WHERE id = ?",
+    (new_value, record_id)
+)
+con.commit()
+print(f"\nПосле изменения id = {record_id}:")
+print(con.execute(
+    "SELECT * FROM device_checks WHERE id = ?", (record_id,)
+).fetchone())
+
+# 6. Удаление другой записи
+record_id = 5
+con.execute("DELETE FROM device_checks WHERE id = ?", (record_id,))
+con.commit()
+print("\nПосле удаления:")
+for row in con.execute("SELECT * FROM device_checks ORDER BY id"):
+    print(row)
+
+con.close()
